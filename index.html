@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Arena | Competitive Guessing Game</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Main Game Card -->
+    <main class="card game-panel">
+      <header>
+        <h1>NUMBER <span>ARENA</span></h1>
+        <p class="subtitle">Guess the secret number in the fewest tries & fastest time</p>
+      </header>
+
+      <!-- Difficulty Selector -->
+      <div class="difficulty-tabs" id="difficultyTabs">
+        <button class="tab active" data-max="50" data-mode="easy">Easy (1–50)</button>
+        <button class="tab" data-max="100" data-mode="medium">Medium (1–100)</button>
+        <button class="tab" data-max="500" data-mode="hard">Hard (1–500)</button>
+      </div>
+
+      <!-- Live Stats -->
+      <div class="stats-bar">
+        <div class="stat-box">
+          <span class="stat-label">ATTEMPTS</span>
+          <span class="stat-value" id="attemptsDisplay">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">TIME</span>
+          <span class="stat-value" id="timerDisplay">00.0s</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">RANGE</span>
+          <span class="stat-value" id="rangeDisplay">1 - 50</span>
+        </div>
+      </div>
+
+      <!-- Feedback Banner -->
+      <div class="feedback-box" id="feedbackBox">
+        Enter a number below to start the clock!
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-group" id="inputGroup">
+        <input type="number" id="guessInput" placeholder="Enter guess..." min="1" max="50" autofocus />
+        <button id="guessBtn" class="btn-primary">Guess</button>
+      </div>
+
+      <!-- Win Form (Hidden until win) -->
+      <div class="win-form hidden" id="winForm">
+        <input type="text" id="playerName" placeholder="Enter your name for leaderboard..." maxlength="15" />
+        <button id="saveScoreBtn" class="btn-success">Save Score</button>
+      </div>
+
+      <!-- Guess History Chips -->
+      <div class="history-section">
+        <span class="history-label">Previous Guesses:</span>
+        <div class="history-chips" id="historyChips"></div>
+      </div>
+
+      <button id="resetBtn" class="btn-secondary">Restart Match</button>
+    </main>
+
+    <!-- Leaderboard Card -->
+    <aside class="card leaderboard-panel">
+      <div class="lb-header">
+        <h2>🏆 Leaderboard</h2>
+        <span class="badge" id="lbModeBadge">EASY</span>
+      </div>
+      <p class="lb-sub">Ranked by fewest attempts, then fastest time</p>
+
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Player</th>
+            <th>Tries</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+
+      <button id="clearLbBtn" class="btn-text">Clear Scores</button>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
